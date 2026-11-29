@@ -141,8 +141,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="productColors">Available Colors (separate with commas)</label>
-                        <input type="text" id="productColors" placeholder="e.g., Espresso, Butter Yellow, Black" required>
+                       <label>Available Colors</label>
+                       <div id="colorSwatchGrid" class="swatch-grid"></div>
+                       <div class="custom-color-row">
+                            <input type="text" id="customColorInput" placeholder="Add custom shade (e.g., Sage Green)" />
+                            <button type="button" id="addCustomColorBtn">Add</button>
+                       </div>
                     </div>
 
                     <div class="form-group">

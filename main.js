@@ -1,5 +1,5 @@
 // ==========================================
-// MAIN.JS (Home Page New Arrivals Renderer)
+// MAIN.JS (Home Page New Arrivals & Subscriber Flow)
 // ==========================================
 
 const gridContainer = document.getElementById("catalogGrid");
@@ -87,4 +87,48 @@ if (typeof catalogReadyPromise !== "undefined" && catalogReadyPromise && typeof 
     });
 } else {
     document.addEventListener("DOMContentLoaded", renderNewArrivals);
+}
+
+// ==========================================
+// SUBSCRIBER COMMUNITY GROUP FLOW
+// ==========================================
+const COMMUNITY_GROUP_URL = "https://chat.whatsapp.com/YOUR_REAL_INVITE_LINK";
+
+const subscribeForm = document.getElementById("subscribeForm");
+const subscribeEmailInput = document.getElementById("user-email");
+const subscribePhoneInput = document.getElementById("userPhone");
+const subscribeStatus = document.getElementById("subscribeStatus");
+
+if (subscribeForm) {
+    subscribeForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const emailVal = subscribeEmailInput ? subscribeEmailInput.value.trim() : "";
+        const phoneVal = subscribePhoneInput ? subscribePhoneInput.value.trim() : "";
+
+        if (!emailVal || !phoneVal) {
+            if (subscribeStatus) {
+                subscribeStatus.textContent = "Please enter both your email address and WhatsApp number.";
+            }
+            return;
+        }
+          //Add real whatsapp group invite link here
+        if (!COMMUNITY_GROUP_URL || COMMUNITY_GROUP_URL.includes("https://wa.me/233508532866")) {
+            if (subscribeStatus) {
+                subscribeStatus.textContent = "Community invite link is not configured yet.";
+            }
+            return;
+        }
+
+        if (subscribeStatus) {
+            subscribeStatus.textContent = "Opening our community group invite...";
+        }
+
+        const openedWindow = window.open(COMMUNITY_GROUP_URL, "_blank", "noopener,noreferrer");
+        if (!openedWindow) {
+            window.location.href = COMMUNITY_GROUP_URL;
+        }
+
+        subscribeForm.reset();
+    });
 }

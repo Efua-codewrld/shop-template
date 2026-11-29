@@ -34,6 +34,11 @@ const imagePreview = document.getElementById("imagePreview");
 const productIsNewInput = document.getElementById("productIsNew");
 const prodDescriptionInput = document.getElementById("prodDescription");
 
+const productColorsInput = document.getElementById("productColors");
+const colorSwatchGrid = document.getElementById("colorSwatchGrid");
+const customColorInput = document.getElementById("customColorInput");
+const addCustomColorBtn = document.getElementById("addCustomColorBtn");
+
 const formTitle = document.getElementById("formTitle");
 const formSubmitBtn = document.getElementById("formSubmitBtn");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
@@ -206,7 +211,110 @@ async function fetchAdminProducts() {
 }
 
 /* =========================================================================
-4. SLIDE-OUT DRAWER & BACKDROP LOGIC
+4. ROBLOX-STYLE CIRCULAR COLOR SWATCH PICKER
+   ========================================================================= */
+const PRESET_COLORS = [
+    { name: "Black", hex: "#111111" },
+    { name: "White", hex: "#FFFFFF" },
+    { name: "Cream", hex: "#F5F0E6" },
+    { name: "Beige", hex: "#D6C5B3" },
+    { name: "Brown", hex: "#6F4E37" },
+    { name: "Grey", hex: "#8E9299" },
+    { name: "Navy", hex: "#1B2A4A" },
+    { name: "Blue", hex: "#2563EB" },
+    { name: "Baby Blue", hex: "#93C5FD" },
+    { name: "Red", hex: "#DC2626" },
+    { name: "Burgundy", hex: "#722F37" },
+    { name: "Pink", hex: "#EC4899" },
+    { name: "Blush", hex: "#F9A8D4" },
+    { name: "Green", hex: "#16A34A" },
+    { name: "Olive", hex: "#556B2F" },
+    { name: "Yellow", hex: "#EAB308" },
+    { name: "Orange", hex: "#EA580C" },
+    { name: "Purple", hex: "#7C3AED" },
+    { name: "Gold", hex: "#D4AF37" },
+    { name: "Silver", hex: "#C0C0C0" }
+];
+
+let selectedColors = [];
+
+function syncColorsInput() {
+    if (productColorsInput) {
+        productColorsInput.value = selectedColors.join(", ");
+    }
+}
+
+function renderColorSwatches() {
+    if (!colorSwatchGrid) return;
+    colorSwatchGrid.innerHTML = "";
+
+    const presetNames = new Set(PRESET_COLORS.map((c) => c.name.toLowerCase()));
+    const customEntries = selectedColors
+        .filter((name) => !presetNames.has(name.toLowerCase()))
+        .map((name) => ({ name, hex: name.toLowerCase() }));
+
+    [...PRESET_COLORS, ...customEntries].forEach(({ name, hex }) => {
+        const isSelected = selectedColors.some(
+            (c) => c.toLowerCase() === name.toLowerCase()
+        );
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "color-swatch" + (isSelected ? " selected" : "");
+        btn.style.backgroundColor = hex;
+        btn.title = name;
+        btn.setAttribute("aria-label", name);
+        btn.setAttribute("aria-pressed", String(isSelected));
+
+        btn.addEventListener("click", () => {
+            if (isSelected) {
+                selectedColors = selectedColors.filter(
+                    (c) => c.toLowerCase() !== name.toLowerCase()
+                );
+            } else {
+                selectedColors.push(name);
+            }
+            syncColorsInput();
+            renderColorSwatches();
+        });
+
+        colorSwatchGrid.appendChild(btn);
+    });
+}
+
+function addCustomColorFromInput() {
+    if (!customColorInput) return;
+    const raw = customColorInput.value.trim();
+    if (!raw) return;
+
+    const formatted = raw.charAt(0).toUpperCase() + raw.slice(1);
+    const alreadyExists = selectedColors.some(
+        (c) => c.toLowerCase() === formatted.toLowerCase()
+    );
+
+    if (!alreadyExists) {
+        selectedColors.push(formatted);
+        syncColorsInput();
+        renderColorSwatches();
+    }
+    customColorInput.value = "";
+}
+
+if (addCustomColorBtn) {
+    addCustomColorBtn.addEventListener("click", addCustomColorFromInput);
+}
+
+if (customColorInput) {
+    customColorInput.addEventListener("keypress", (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            addCustomColorFromInput();
+        }
+    });
+}
+
+/* =========================================================================
+5. SLIDE-OUT DRAWER & BACKDROP LOGIC
    ========================================================================= */
 function toggleMenu() {
     if (!slideMenu || !backdrop || !menuBtn) return;
@@ -232,7 +340,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* =========================================================================
-5. VIEW SWITCHING & FORM MODE MANAGEMENT
+6. VIEW SWITCHING & FORM MODE MANAGEMENT
    ========================================================================= */
 let editingProductId = null;
 let selectedImageValue = "images/image5.jpg";
@@ -245,6 +353,11 @@ function resetFormMode() {
     if (productImageInput) productImageInput.value = "";
     if (productIsNewInput) productIsNewInput.checked = false;
     if (prodDescriptionInput) prodDescriptionInput.value = "";
+
+    selectedColors = [];
+    syncColorsInput();
+    renderColorSwatches();
+
     selectedImageValue = "images/image5.jpg";
     if (imagePreview) imagePreview.src = "images/image5.jpg";
 
@@ -307,7 +420,7 @@ if (cancelEditBtn) {
 }
 
 /* =========================================================================
-6. CLIENT-SIDE IMAGE COMPRESSION & BACKEND UPLOAD
+7. CLIENT-SIDE IMAGE COMPRESSION & BACKEND UPLOAD
    ========================================================================= */
 function compressImageInBrowser(file, maxDimension = 1400, quality = 0.82) {
     return new Promise((resolve, reject) => {
@@ -406,7 +519,7 @@ if (productImageInput) {
 }
 
 /* =========================================================================
-7. ADD / UPDATE PRODUCT FORM SUBMISSION (POST / PATCH to FastAPI)
+8. ADD / UPDATE PRODUCT FORM SUBMISSION (POST / PATCH to FastAPI)
    ========================================================================= */
 if (addProductForm) {
     addProductForm.addEventListener("submit", async (event) => {
@@ -424,11 +537,12 @@ if (addProductForm) {
         const description = prodDescriptionInput ? prodDescriptionInput.value.trim() : "";
         const isNew = productIsNewInput ? productIsNewInput.checked : false;
 
-        const rawColors = document.getElementById("productColors").value;
-        const colorsArray = rawColors
-            .split(",")
-            .map((color) => color.trim())
-            .filter((color) => color !== "");
+        const colorsArray = selectedColors.length > 0
+            ? [...selectedColors]
+            : (productColorsInput ? productColorsInput.value : "")
+                .split(",")
+                .map((color) => color.trim())
+                .filter((color) => color !== "");
 
         const finalImage = selectedImageValue || "images/image5.jpg";
 
@@ -499,7 +613,7 @@ if (addProductForm) {
 }
 
 /* =========================================================================
-8. RENDER INVENTORY MASTER LIST & OWNER ACTIONS (Edit / Stock / New / Delete)
+9. RENDER INVENTORY MASTER LIST & OWNER ACTIONS (Edit / Stock / New / Delete)
    ========================================================================= */
 const categoryLabels = {
     tops: "Tops & Sweaters",
@@ -581,7 +695,11 @@ function startEditProduct(productId) {
     document.getElementById("productName").value = target.name || target.title || "";
     document.getElementById("productCategory").value = target.category || target.Category || "";
     document.getElementById("productPrice").value = Number(target.price) || 0;
-    document.getElementById("productColors").value = Array.isArray(target.colors) ? target.colors.join(", ") : "";
+
+    selectedColors = Array.isArray(target.colors) ? [...target.colors] : [];
+    syncColorsInput();
+    renderColorSwatches();
+
     document.getElementById("productStock").value = typeof target.stock_count === "number" ? target.stock_count : 0;
     if (prodDescriptionInput) {
         prodDescriptionInput.value = target.description || "";
@@ -675,6 +793,7 @@ async function deleteProduct(productId) {
 }
 
 /* =========================================================================
-9. INITIALIZE AUTH & DASHBOARD ON PAGE LOAD
+10. INITIALIZE AUTH, SWATCHES & DASHBOARD ON PAGE LOAD
    ========================================================================= */
+renderColorSwatches();
 applyAuthState();

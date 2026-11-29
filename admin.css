@@ -26,13 +26,21 @@
 /* =========================================================================
    2. GLOBAL RESET & BASE CANVAS
    ========================================================================= */
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+
 [hidden] {
     display: none;
+}
+
+html {
+    overflow-x: hidden;
+    max-width: 100%;
 }
 
 body {
@@ -40,96 +48,114 @@ body {
     color: var(--text-main);
     font-family: var(--font-primary);
     line-height: 1.5;
+    overflow-x: hidden;
+    max-width: 100%;
+    min-width: 0;
 }
 
-/*=========================================================================
-Login Page css
-=========================================================================*/
+/* =========================================================================
+   Login Page css
+   ========================================================================= */
 .hero-banner {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .admin-card {
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 40px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 420px;
-            text-align: center;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-        }
-        .admin-card h2 {
-            margin-bottom: 10px;
-            color: var(--brand-primary, #111);
-        }
-        .admin-card p {
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-            color: #333;
-        }
-        .admin-card input {
-            width: 100%;
-            padding: 12px 15px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(0, 0, 0, 0.2);
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.8);
-            font-size: 1rem;
-            box-sizing: border-box;
-        }
-        .admin-card button {
-            width: 100%;
-            padding: 12px;
-            background: #2b1810;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .admin-card button:hover {
-            background: var(--brand-accent)
-        }
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+    width: 100%;
+    max-width: 100%;
+}
 
-        #logoutBtn{
-            padding: 12px 25px;
-            background: var(--brand-base);
-            color: var(--palette-accent);
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.95rem;
-            transition: background 0.2s;
-        }
+.admin-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
 
-        #logoutBtn:hover{
-            background: var(--brand-accent)
+.admin-card h2 {
+    margin-bottom: 10px;
+    color: var(--brand-primary, #111);
+}
 
-        }
+.admin-card p {
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.admin-card input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+.admin-card button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background: #2b1810;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.admin-card button:hover {
+    background: var(--brand-accent);
+}
+
+#logoutBtn {
+    padding: 12px 25px;
+    background: var(--brand-base);
+    color: var(--palette-accent);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    max-width: 100%;
+    transition: background 0.2s;
+}
+
+#logoutBtn:hover {
+    background: var(--brand-accent);
+}
 
 /* =========================================================================
    3. STICKY QUARTER-SCREEN BRAND HEADER (25vh)
    ========================================================================= */
 .brand-header {
-    position: sticky;             /* Sticks to the top of viewport on scroll */
+    position: sticky;
     top: 0;
-    height: 25vh;                 /* Takes up exactly one-quarter of screen height */
+    min-height: 25vh;
+    width: 100%;
+    max-width: 100%;
     background-color: var(--brand-base);
     color: var(--palette-accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 100;                 /* Stays above scrolling inventory cards */
+    padding: 1rem 3.75rem;
+    z-index: 100;
     border-bottom: 1px solid var(--brand-accent);
 }
 
-/* Menu button positioned relative to the sticky header */
 .menu-btn {
     position: absolute;
     top: 1.25rem;
@@ -143,6 +169,7 @@ Login Page css
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     transition: background-color 0.2s ease;
 }
 
@@ -157,7 +184,10 @@ Login Page css
 
 .brand-identity {
     text-align: center;
-    padding: 0 1rem;
+    padding: 0 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .brand-title {
@@ -179,10 +209,10 @@ Login Page css
    ========================================================================= */
 .backdrop {
     position: fixed;
-    inset: 0;                     /* Stretches to top:0, right:0, bottom:0, left:0 */
-    background-color: rgba(0, 0, 0, 0.5); /* 50% dimmed black overlay */
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
     opacity: 0;
-    visibility: hidden;           /* Unclickable and invisible when closed */
+    visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
     z-index: 200;
 }
@@ -196,21 +226,23 @@ Login Page css
     position: fixed;
     top: 0;
     left: 0;
-    width: 270px;
+    width: min(270px, 85vw);
+    max-width: 100%;
     height: 100vh;
     background-color: var(--brand-base);
     color: var(--palette-accent);
     padding: 1.5rem;
-    transform: translateX(-100%); /* Tucked completely off-screen to the left */
-    visibility: hidden;           /* Prevents keyboard Tab focus while closed */
+    transform: translateX(-100%);
+    visibility: hidden;
     transition: transform 0.3s ease-in-out, visibility 0.3s;
-    z-index: 300;                 /* Sits above the tinted backdrop */
+    z-index: 300;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
 }
 
 .drawer.open {
-    transform: translateX(0);     /* Glides smoothly into view */
+    transform: translateX(0);
     visibility: visible;
 }
 
@@ -269,7 +301,9 @@ Login Page css
    5. MAIN DASHBOARD LAYOUT & BUTTONS
    ========================================================================= */
 .dashboard-container {
+    width: 100%;
     max-width: 1000px;
+    min-width: 0;
     margin: 0 auto;
     padding: 2rem 1.25rem 4rem;
 }
@@ -283,17 +317,25 @@ Login Page css
     padding-bottom: 1.25rem;
     margin-bottom: 1.75rem;
     border-bottom: 1px solid var(--border-subtle);
+    min-width: 0;
+}
+
+.section-header > div {
+    min-width: 0;
+    max-width: 100%;
 }
 
 .section-header h2 {
     font-size: 1.35rem;
     color: var(--text-main);
+    overflow-wrap: anywhere;
 }
 
 .section-subtext {
     font-size: 0.9rem;
     color: var(--text-muted);
     margin-top: 0.2rem;
+    overflow-wrap: anywhere;
 }
 
 .btn-primary {
@@ -306,6 +348,8 @@ Login Page css
     font-weight: 500;
     border-radius: 4px;
     cursor: pointer;
+    max-width: 100%;
+    min-width: 0;
     transition: background-color 0.2s ease;
 }
 
@@ -322,6 +366,8 @@ Login Page css
     font-size: 0.85rem;
     border-radius: 4px;
     cursor: pointer;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .btn-secondary:hover {
@@ -330,6 +376,7 @@ Login Page css
 
 .btn-full {
     width: 100%;
+    max-width: 100%;
     padding: 0.85rem;
     font-size: 1rem;
     margin-top: 0.5rem;
@@ -340,8 +387,10 @@ Login Page css
    ========================================================================= */
 .inventory-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 1.5rem;
+    width: 100%;
+    min-width: 0;
 }
 
 .product-card {
@@ -351,6 +400,8 @@ Login Page css
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .card-media {
@@ -358,6 +409,7 @@ Login Page css
     height: 210px;
     background-color: var(--card-bg-dark);
     position: relative;
+    overflow: hidden;
 }
 
 .card-media img {
@@ -389,6 +441,7 @@ Login Page css
     flex-direction: column;
     gap: 0.5rem;
     flex-grow: 1;
+    min-width: 0;
 }
 
 .card-category {
@@ -396,12 +449,14 @@ Login Page css
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--text-muted);
+    overflow-wrap: anywhere;
 }
 
 .card-title {
     font-size: 1.05rem;
     color: var(--text-main);
     font-weight: 600;
+    overflow-wrap: anywhere;
 }
 
 .card-price {
@@ -416,6 +471,7 @@ Login Page css
     flex-wrap: wrap;
     gap: 0.4rem;
     margin-top: 0.25rem;
+    min-width: 0;
 }
 
 .color-tag {
@@ -425,10 +481,13 @@ Login Page css
     color: var(--text-subtle);
     padding: 0.15rem 0.55rem;
     border-radius: 999px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .card-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: auto;
     padding-top: 0.85rem;
@@ -436,7 +495,8 @@ Login Page css
 }
 
 .btn-card {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     padding: 0.45rem;
     font-size: 0.8rem;
     border-radius: 4px;
@@ -464,7 +524,9 @@ Login Page css
     border: 1px solid var(--border-subtle);
     padding: 1.5rem;
     border-radius: 6px;
+    width: 100%;
     max-width: 600px;
+    min-width: 0;
 }
 
 .form-group {
@@ -472,22 +534,37 @@ Login Page css
     flex-direction: column;
     gap: 0.4rem;
     margin-bottom: 1.15rem;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+    min-width: 0;
+}
+
+.form-row > * {
+    min-width: 0;
 }
 
 .form-group label {
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--label-dark);
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .form-group input[type="text"],
-.form-group input[type="number"] {
+.form-group input[type="number"],
+.form-group input[type="file"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 0.65rem 0.75rem;
     border: 1px solid var(--filter-border);
     border-radius: 4px;
@@ -497,11 +574,19 @@ Login Page css
     background-color: var(--bg-primary);
 }
 
-.form-group input::placeholder {
+.form-group input[type="file"] {
+    padding: 0.45rem;
+    font-size: 0.85rem;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
     color: var(--placeholder-gray);
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
     outline: none;
     border-color: var(--focus-black);
 }
@@ -514,6 +599,15 @@ Login Page css
     border: 1px dashed var(--border-subtle);
     padding: 0.85rem;
     border-radius: 4px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.image-upload-box > div {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .image-preview {
@@ -529,11 +623,17 @@ Login Page css
     font-size: 0.78rem;
     color: var(--text-muted);
     margin-top: 0.35rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
+
 .form-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 0.5rem;
+    min-width: 0;
 }
 
 .btn-secondary {
@@ -549,4 +649,115 @@ Login Page css
 
 .btn-secondary:hover {
     background-color: rgba(61, 33, 21, 0.06);
+}
+
+/* =========================================================================
+   8. COLOR SWATCH & CUSTOM COLOR CONTROLS
+   ========================================================================= */
+.swatch-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 12px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.color-swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.08);
+}
+
+/* Roblox-style active ring */
+.color-swatch.selected {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #111827;
+    transform: scale(1.08);
+}
+
+.custom-color-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.custom-color-row input {
+    flex: 1 1 160px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.custom-color-row button {
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+/* =========================================================================
+   9. RESPONSIVE BREAKPOINTS (MOBILE & COMPACT SCREENS)
+   ========================================================================= */
+@media (max-width: 600px) {
+    .brand-header {
+        min-height: auto;
+        padding: 1.15rem 1rem 1.15rem 3.5rem;
+    }
+
+    .menu-btn {
+        top: 1rem;
+        left: 0.85rem;
+    }
+
+    .brand-title {
+        font-size: 1.2rem;
+        letter-spacing: 0.1em;
+    }
+
+    .brand-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .dashboard-container {
+        padding: 1.25rem 0.9rem 3rem;
+    }
+
+    .product-form {
+        padding: 1rem;
+    }
+
+    .admin-card {
+        padding: 1.5rem 1.15rem;
+    }
+
+    .image-upload-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.15rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn-primary,
+    .form-actions .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
 }
